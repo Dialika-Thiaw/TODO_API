@@ -16,6 +16,8 @@ Réalisée dans le cadre du TD .NET — ESP DIC3 2025/2026.
 ## Prérequis
 - Docker Desktop installé et démarré
 - Git installé
+- Mongodb installé et demarré
+- Postman 
 
 ---
 
@@ -124,6 +126,18 @@ TodoApi/
 └── docker-compose.yml
 ```
 
+
+## Tester avec curl
+\```bash
+# 1. Login
+curl -X POST http://localhost:8080/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"username":"admin","password":"Admin@123"}'
+
+# 2. Utiliser le token reçu
+curl http://localhost:8080/api/todos \
+  -H "Authorization: Bearer VOTRE_TOKEN ( le token obtenu )"
+\```
 ---
  
 Chargé de cours : E. H. Ousmane Diallo
