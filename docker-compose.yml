@@ -1,0 +1,29 @@
+
+
+services:
+  api:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+      - MongoDbSettings__ConnectionString=mongodb://mongo:27017
+      - MongoDbSettings__DatabaseName=TodoDb
+      - MongoDbSettings__TodosCollectionName=Todos
+      - Jwt__Key=MaCleSecreteTresLongueMinimum32Caracteres2026!
+      - Jwt__Issuer=TodoApi
+      - Jwt__Audience=TodoApiUsers
+    depends_on:
+      - mongo
+    restart: on-failure
+
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
